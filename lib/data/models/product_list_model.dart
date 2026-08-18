@@ -1,4 +1,4 @@
-class ListModel {
+class ProductListModel {
   int? id;
   String? title;
   double? price;
@@ -7,7 +7,7 @@ class ListModel {
   String? image;
   Rating? rating;
 
-  ListModel(
+  ProductListModel(
       {this.id,
         this.title,
         this.price,
@@ -16,7 +16,7 @@ class ListModel {
         this.image,
         this.rating});
 
-  ListModel.fromJson(Map<String, dynamic> json) {
+  ProductListModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     price = (json['price'] as num?)?.toDouble();
@@ -42,9 +42,9 @@ class ListModel {
   }
 
   /// Parses a JSON array response into a list of ListModel.
-  static List<ListModel> fromJsonList(List<dynamic> jsonList) {
+  static List<ProductListModel> fromJsonList(List<dynamic> jsonList) {
     return jsonList
-        .map((item) => ListModel.fromJson(item as Map<String, dynamic>))
+        .map((item) => ProductListModel.fromJson(item as Map<String, dynamic>))
         .toList();
   }
 }

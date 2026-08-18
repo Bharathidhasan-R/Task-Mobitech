@@ -47,14 +47,14 @@ class ServiceCubit extends Cubit<ServiceState> {
 
   /// --------------------------Category List------------------------------------------
   Future<void> getCategoryList(String endPoint) async {
-    emit(state.copyWith(categoryListLoading: true));
+    emit(state.copyWith(productListLoading: true));
     try {
       final homeResponse = await ApiService().get(endpoint: endPoint);
       if (homeResponse.statusCode == 200 || homeResponse.statusCode == 201) {
         final List<dynamic> data = homeResponse.data as List<dynamic>;
         emit(
           state.copyWith(
-            categoryListData: ListModel.fromJsonList(data),
+            categoryListData: ProductListModel.fromJsonList(data),
           ),
         );
       } else {
@@ -75,7 +75,7 @@ class ServiceCubit extends Cubit<ServiceState> {
         'Something went wrong',
       );
     } finally {
-      emit(state.copyWith(categoryListLoading: false));
+      emit(state.copyWith(productListLoading: false));
     }
   }
 }

@@ -27,9 +27,9 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.categoryDetails,
         builder: (context, state) {
-          final product = state.extra as ListModel;
+          final product = state.extra as ProductListModel;
           return ProductDetailsPage(
-            categoryId: product.id.toString(),
+            id: product.id.toString(),
             title: product.title,
             price: product.price,
             description: product.description,

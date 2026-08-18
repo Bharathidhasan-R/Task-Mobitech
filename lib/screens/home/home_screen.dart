@@ -72,7 +72,7 @@ class _HomeState extends State<Home> {
     });
   }
 
-  List<ListModel> _filterProducts(List<ListModel> products) {
+  List<ProductListModel> _filterProducts(List<ProductListModel> products) {
     if (_searchQuery.isEmpty) return products;
     return products.where((product) {
       final title = (product.title ?? '').toLowerCase();
@@ -81,7 +81,7 @@ class _HomeState extends State<Home> {
     }).toList();
   }
 
-  void _onProductTap(ListModel product) {
+  void _onProductTap(ProductListModel product) {
     context.push(
       AppRoutes.categoryDetails,
       extra: product,
@@ -96,10 +96,10 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return BlocBuilder<ServiceCubit, ServiceState>(
       buildWhen: (previous, current) =>
-      previous.categoryListLoading != current.categoryListLoading ||
-          previous.categoryListData != current.categoryListData,
+      previous.productListLoading != current.productListLoading ||
+          previous.productListData != current.productListData,
       builder: (context, state) {
-        final filteredProducts = _filterProducts(state.categoryListData);
+        final filteredProducts = _filterProducts(state.productListData);
 
         return GestureDetector(
           onTap: () {
@@ -167,14 +167,14 @@ class _HomeState extends State<Home> {
               ),
               body: Builder(
                 builder: (context) {
-                  if (!state.categoryListLoading &&
-                      state.categoryListData.isEmpty) {
+                  if (!state.productListLoading &&
+                      state.productListData.isEmpty) {
                     return const Center(
                       child: Text('No products available'),
                     );
                   }
 
-                  if (!state.categoryListLoading &&
+                  if (!state.productListLoading &&
                       filteredProducts.isEmpty) {
                     return Center(
                       child: Text(
@@ -195,7 +195,7 @@ class _HomeState extends State<Home> {
                       controller: _scrollController,
                       physics: const AlwaysScrollableScrollPhysics(),
                       slivers: [
-                        if (state.categoryListLoading)
+                        if (state.productListLoading)
                           SliverPadding(
                             padding: EdgeInsets.symmetric(horizontal: 16.w),
                             sliver: const SliverToBoxAdapter(

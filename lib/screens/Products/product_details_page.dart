@@ -6,7 +6,7 @@ import '../../core/config/app_config.dart';
 import '../../data/models/product_list_model.dart';
 
 class ProductDetailsPage extends StatelessWidget {
-  final String? categoryId;
+  final String? id;
   final String? title;
   final double? price;
   final String? description;
@@ -16,7 +16,7 @@ class ProductDetailsPage extends StatelessWidget {
 
   const ProductDetailsPage({
     super.key,
-    this.categoryId,
+    this.id,
     this.title,
     this.price,
     this.description,

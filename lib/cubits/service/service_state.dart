@@ -2,24 +2,24 @@
 import '../../data/models/product_list_model.dart';
 
 class ServiceState extends Equatable {
-  final bool categoryListLoading;
-  final List<ListModel> categoryListData;
+  final bool productListLoading;
+  final List<ProductListModel> productListData;
 
   ServiceState({
-    this.categoryListLoading = false,
-    List<ListModel>? categoryListData,
-  }) : categoryListData = categoryListData ?? const [];
+    this.productListLoading = false,
+    List<ProductListModel>? productListData,
+  }) : productListData = productListData ?? const [];
 
   ServiceState copyWith({
-    bool? categoryListLoading,
-    List<ListModel>? categoryListData,
+    bool? productListLoading,
+    List<ProductListModel>? categoryListData,
   }) {
     return ServiceState(
-      categoryListLoading: categoryListLoading ?? this.categoryListLoading,
-      categoryListData: categoryListData ?? this.categoryListData,
+      productListLoading: productListLoading ?? this.productListLoading,
+      productListData: categoryListData ?? this.productListData,
     );
   }
 
   @override
-  List<Object?> get props => [categoryListLoading, categoryListData];
+  List<Object?> get props => [productListLoading, productListData];
 }
